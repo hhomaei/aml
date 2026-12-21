@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>🌸 Iris Species Prediction! 🌸</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+  <div class="grid">
+
+    <div class="box">
+
+      <p>Given the size of its sepals and petals (in cm), which species of iris is this flower?</p>
+
+      <form action="{{ url_for('predict') }}" method="post">
+        <input type="number" name="sepal_length" placeholder="Sepal length" required="required" step="0.1" min="0" max="10" />
+        <input type="number" name="sepal_width" placeholder="Sepal width" required="required" step="0.1" min="0" max="10" />
+        <input type="number" name="petal_length" placeholder="Petal length" required="required" step="0.1" min="0" max="10" />
+        <input type="number" name="petal_width" placeholder="Petal width" required="required" step="0.1" min="0" max="10" />
+        <button type="submit" class="btn">Predict the iris species</button>
+      </form>
+
+      <p>{{ prediction_text }}</p>
+
+      {% if probabilities %}
+      <ul class="probabilities">
+        {% for name, probability in probabilities.items() %}
+        <li>{{ name }}: {{ (probability * 100) | round | int }}%</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</body>
+</html>
